@@ -1,0 +1,8 @@
+# The files this mirror keeps: name, upstream URL, SHA-256 (one line per file, fields separated by spaces).
+# The values are loop-linux-build's pins (fetch-sim.sh and setup-linux.sh, listed in its docs/VERSIONS.md); change
+# them together, and only after the pin there changed. Never add Apple software here.
+x86sim-0.17.0-x86_64.AppImage https://github.com/x86sim/x86sim/releases/download/v0.17.0/x86sim-0.17.0-x86_64.AppImage 062efce75951d68cb22ee7e0d739a4c9eddebea075787af0a09dfaccdeb56ee2
+arm64sim-0.16.0.5-aarch64.AppImage https://github.com/arm64sim/arm64sim/releases/download/v0.16.0.5/arm64sim-0.16.0.5-aarch64.AppImage 0e6e8ce8f8e141a57132dab63714ca6301a76264f50aed6ddd45e4b13c42d295
+swift-6.4.3-RELEASE-ubuntu26.04.tar.gz https://download.swift.org/swift-6.4.3-release/ubuntu2604/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubuntu26.04.tar.gz 0e408a922a6f00955cbc61ef7a1c40cee3bdbbecb7d50b98ad9aa3b943045613
+swift-6.4.3-RELEASE-ubuntu26.04-aarch64.tar.gz https://download.swift.org/swift-6.4.3-release/ubuntu2604-aarch64/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubuntu26.04-aarch64.tar.gz 5113532a8a9a915fb492c070270ae56eec9e2519f25f94e4742514320a8276b4
+swift-6.4.3-RELEASE-ubi9-aarch64.tar.gz https://download.swift.org/swift-6.4.3-release/ubi9-aarch64/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubi9-aarch64.tar.gz 49b07ec01f262f6f981cb8efd24dfa2fdb972746cdfa4edb8ebd9d4e4ec4b780

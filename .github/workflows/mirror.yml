@@ -1,0 +1,49 @@
+name: Mirror the pinned downloads
+
+# Downloads every file in pins.txt from its upstream URL, checks its SHA-256 against the pin (a mismatch fails the run
+# and attaches nothing), and attaches it to the release TAG (created if missing; assets already there are skipped).
+# For the GPL-3.0 AppImages it first attaches their corresponding source (the exact upstream tag with all submodules).
+# Runs only when started by hand. Never Apple software. The work is in .github/scripts/mirror.sh.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, pins-<date of the pins in loop-linux-build's docs/VERSIONS.md>"
+        type: string
+        default: pins-2026-12-17
+
+# Nothing by default; the job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Download, check and attach
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write   # to create the release and attach the files
+    steps:
+      - name: Check out pins.txt and the script
+        timeout-minutes: 5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned 2026-12-17
+        with:
+          persist-credentials: false
+
+      # The source of a simulator tool, with its submodules, takes several GB while it is packed
+      - name: Free disk space
+        timeout-minutes: 15
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Mirror the files in pins.txt
+        timeout-minutes: 160
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: .github/scripts/mirror.sh "$TAG"
